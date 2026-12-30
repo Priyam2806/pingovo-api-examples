@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Pingovo Email Verification API",
+    "description": "Verify email addresses with Pingovo. Set the apiKey variable first. API access needs a paid plan (Lite and above).\n\nDocs: https://pingovo.com/docs/api-overview",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-API-Key", "type": "string" },
+      { "key": "value", "value": "{{apiKey}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.pingovo.com/api/v1" },
+    { "key": "apiKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get credits (free)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/credits", "host": ["{{baseUrl}}"], "path": ["credits"] },
+        "description": "Your credit balance and plan."
+      }
+    },
+    {
+      "name": "Verify one email (1 credit)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"user@example.com\"\n}" },
+        "url": { "raw": "{{baseUrl}}/verify", "host": ["{{baseUrl}}"], "path": ["verify"] },
+        "description": "Returns safe, risky, invalid or unknown."
+      }
+    },
+    {
+      "name": "Verify a batch (1 credit per email, max 50)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"emails\": [\"alice@example.com\", \"bob@example.com\"]\n}" },
+        "url": { "raw": "{{baseUrl}}/verify/batch", "host": ["{{baseUrl}}"], "path": ["verify", "batch"] },
+        "description": "Verify up to 50 addresses in one request."
+      }
+    }
+  ]
+}
